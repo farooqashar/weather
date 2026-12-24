@@ -5,9 +5,7 @@ import { city_query } from "../graphql/queries.js";
 const Home = () => {
   const [city, setCity] = useState("");
 
-  const [getWeatherData, { loading, data, error }] = useLazyQuery(city_query, {
-    variables: { name: city },
-  });
+  const [getWeatherData, { loading, data, error }] = useLazyQuery(city_query);
 
   return (
     <div>
@@ -29,7 +27,7 @@ const Home = () => {
           rows="1"
           cols="47"
           required
-          class="form-control"
+          className="form-control"
           id="city"
           type="text"
           placeholder="Enter City Here"
@@ -37,7 +35,7 @@ const Home = () => {
       </div>
       <div className="container">
         <div className="form-group">
-          <button className="btn btn-primary" onClick={() => getWeatherData()}>
+          <button className="btn btn-primary" onClick={() => getWeatherData({ variables: { name: city } })}>
             Search
           </button>
         </div>
